@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane fitToWidth="true"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gestionetudiants.controllers.DashboardController"
+            style="-fx-background-color: transparent; -fx-background: transparent;">
+
+    <VBox spacing="18" style="-fx-background-color: #F0F4F8;">
+        <padding>
+            <Insets top="24" right="24" bottom="24" left="24"/>
+        </padding>
+
+        <!-- PAGE TITLE -->
+        <Label text="📊  Tableau de bord"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+
+        <!-- STAT CARDS ROW -->
+        <HBox spacing="16">
+
+            <!-- Moyenne -->
+            <VBox fx:id="cardMoyenneBox" styleClass="stat-card" spacing="6" prefWidth="180">
+                <Label text="Moyenne Classe" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="cardMoyenne" text="—"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+            </VBox>
+
+            <!-- Taux de réussite -->
+            <VBox styleClass="stat-card" spacing="6" prefWidth="180">
+                <Label text="Taux de Réussite" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="cardTauxReussite" text="—"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;"/>
+            </VBox>
+
+            <!-- Nb Étudiants -->
+            <VBox styleClass="stat-card" spacing="6" prefWidth="180">
+                <Label text="Étudiants" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="cardNbEtudiants" text="—"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #E65100;"/>
+            </VBox>
+
+            <!-- Nb Modules -->
+            <VBox styleClass="stat-card" spacing="6" prefWidth="180">
+                <Label text="Modules" style="-fx-text-fill: #607D8B; -fx-font-size: 12px;"/>
+                <Label fx:id="cardNbModules" text="—"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #6A1B9A;"/>
+            </VBox>
+        </HBox>
+
+        <!-- CHARTS ROW -->
+        <HBox spacing="16">
+            <!-- Bar Chart -->
+            <BarChart fx:id="barChartMoyennes" prefWidth="480" prefHeight="280"
+                      title="Moyennes par étudiant">
+                <xAxis>
+                    <CategoryAxis label="Étudiant"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Moyenne" lowerBound="0" upperBound="20" tickUnit="2"/>
+                </yAxis>
+            </BarChart>
+
+            <!-- Pie Chart -->
+            <PieChart fx:id="pieChartRepartition" prefWidth="300" prefHeight="280"
+                      title="Répartition Réussite / Échec"/>
+        </HBox>
+
+        <!-- TOP 5 TABLE -->
+        <Label text="🏆  Top 5 Étudiants"
+               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+        <TableView fx:id="tableTop5" prefHeight="160">
+            <columns>
+                <TableColumn fx:id="colTop5Nom"    text="Nom"     prefWidth="180"/>
+                <TableColumn fx:id="colTop5Prenom" text="Prénom"  prefWidth="180"/>
+                <TableColumn fx:id="colTop5Moy"    text="Moyenne" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+        <!-- EN DIFFICULTE TABLE -->
+        <Label text="⚠️  Étudiants en Difficulté (Moyenne &lt; 10)"
+               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #C62828;"/>
+        <TableView fx:id="tableEnDifficulte" prefHeight="160">
+            <columns>
+                <TableColumn fx:id="colDiffNom"    text="Nom"     prefWidth="180"/>
+                <TableColumn fx:id="colDiffPrenom" text="Prénom"  prefWidth="180"/>
+                <TableColumn fx:id="colDiffMoy"    text="Moyenne" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</ScrollPane>

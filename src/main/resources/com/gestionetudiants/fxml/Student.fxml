@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane prefHeight="500.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gestionetudiants.controllers.StudentController"
+            style="-fx-background-color: #F0F4F8;">
+
+    <VBox spacing="16" alignment="CENTER"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+        <padding>
+            <Insets top="30" right="60" bottom="30" left="60"/>
+        </padding>
+
+        <!-- HEADER -->
+        <Label text="🎓 Gestion des Étudiants"
+               style="-fx-font-size: 16px; -fx-text-fill: #90CAF9;"/>
+
+        <Label fx:id="labelBienvenue" text="Bonjour, Étudiant"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+
+        <Label fx:id="labelInfos" text="Matricule : —   |   Groupe : —"
+               style="-fx-text-fill: #607D8B; -fx-font-size: 13px;"/>
+
+        <!-- NOTES TABLE -->
+        <TableView fx:id="tableNotes" prefHeight="220" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: white; -fx-background-radius: 8;">
+            <columns>
+                <TableColumn fx:id="colModule"      text="Module"      prefWidth="280"/>
+                <TableColumn fx:id="colCoefficient" text="Coefficient" prefWidth="120"/>
+                <TableColumn fx:id="colNote"        text="Note /20"    prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune note disponible."/>
+            </placeholder>
+        </TableView>
+
+        <!-- AVERAGE ROW -->
+        <HBox spacing="12" alignment="CENTER">
+            <Label text="Votre moyenne générale :"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #455A64;"/>
+            <Label fx:id="labelMoyenne" text="—"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1565C0;"/>
+        </HBox>
+
+        <!-- ACTION BUTTONS -->
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="🤖  Conseiller d'Orientation" onAction="#handleConseillerOrientation"
+                    style="-fx-background-color: #8E24AA; -fx-text-fill: white;
+                           -fx-background-radius: 4; -fx-font-size: 13px; -fx-font-weight: bold;
+                           -fx-pref-width: 220; -fx-pref-height: 36; -fx-cursor: hand;"/>
+
+            <!-- LOGOUT BUTTON -->
+            <Button text="🚪  Se déconnecter" onAction="#handleLogout"
+                    style="-fx-background-color: #C62828; -fx-text-fill: white;
+                           -fx-background-radius: 4; -fx-font-size: 13px;
+                           -fx-pref-width: 180; -fx-pref-height: 36; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</AnchorPane>
